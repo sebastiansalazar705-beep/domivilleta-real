@@ -12,9 +12,15 @@ export function BottomNav() {
           ["/domiciliario/solicitudes", "Solicitudes"],
           ["/domiciliario/ganancias", "Ganancias"]
         ]
+      : ["proveedor", "motocarguero", "conductor"].includes(role)
+        ? [
+            ["/proveedor/home", "Inicio"],
+            ["/proveedor/solicitudes", "Solicitudes"],
+            ["/proveedor/servicio-activo", "Activo"]
+          ]
       : [
           ["/", "Inicio"],
-          ["/demo", "Demo"],
+          ["/servicios", "Servicios"],
           ["/pedidos", "Pedidos"]
         ];
   return (
@@ -27,4 +33,3 @@ export function BottomNav() {
     </nav>
   );
 }
-

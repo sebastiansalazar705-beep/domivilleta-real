@@ -203,3 +203,63 @@ Todos los IDs deben ser UUID. Todos los montos deben guardarse en centavos COP.
 - reviewed_by uuid nullable fk users.id
 - reviewed_at timestamp nullable
 - created_at timestamp
+
+## service_providers
+
+- id uuid pk
+- user_id uuid fk users.id
+- role enum: cargo_provider, driver, service_provider
+- vehicle_type text
+- can_deliver_food boolean
+- can_carry_packages boolean
+- can_do_errands boolean
+- can_transport_passengers boolean
+- availability enum: offline, available, busy
+- current_lat numeric nullable
+- current_lng numeric nullable
+- rating_average numeric
+- total_services integer
+- created_at timestamp
+- updated_at timestamp
+
+## service_requests
+
+- id uuid pk
+- public_code text unique
+- service_type enum: food_delivery, store_delivery, pharmacy_delivery, market_delivery, package_delivery, moto_cargo, errand, passenger_transport
+- customer_user_id uuid fk users.id
+- provider_id uuid nullable fk service_providers.id
+- status enum: created, searching_provider, provider_assigned, provider_on_the_way_to_pickup, provider_at_pickup, picked_up_or_started, on_the_way_to_destination, completed, cancelled, rejected
+- origin_address_id uuid nullable fk addresses.id
+- destination_address_id uuid nullable fk addresses.id
+- origin_snapshot jsonb
+- destination_snapshot jsonb
+- distance_km numeric
+- estimated_minutes integer
+- estimated_price_cents integer
+- payment_method enum: cash, online
+- notes text nullable
+- cargo_details jsonb nullable
+- passenger_details jsonb nullable
+- errand_details jsonb nullable
+- created_at timestamp
+- updated_at timestamp
+
+## service_request_events
+
+- id uuid pk
+- service_request_id uuid fk service_requests.id
+- actor_user_id uuid nullable fk users.id
+- status text
+- message text
+- created_at timestamp
+
+## service_pricing_rules
+
+- id uuid pk
+- city_id uuid fk cities.id
+- service_type text
+- base_fee_cents integer
+- per_km_cents integer
+- modifiers_json jsonb nullable
+- is_active boolean

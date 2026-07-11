@@ -1,9 +1,9 @@
 "use client";
 
 import { createContext, useContext, useEffect, useMemo, useState } from "react";
-import { adminService, authService, couriersService, merchantsService, ordersService } from "@/services";
+import { adminService, authService, couriersService, localServicesService, merchantsService, ordersService } from "@/services";
 import { defaultDemoState, getDemoState, resetDemoState, saveDemoState } from "@/services/demo-repository";
-import type { CreateOrderInput, Order, OrderStatus, PersistedState, Product, Role } from "@/types";
+import type { CreateOrderInput, CreateServiceRequestInput, Order, OrderStatus, PersistedState, Product, Role, ServiceRequest, ServiceRequestStatus } from "@/types";
 
 type Store = PersistedState & {
   setRole: (role: Role) => void;
@@ -20,6 +20,11 @@ type Store = PersistedState & {
   toggleProductAvailability: (productId: string) => void;
   approveMerchant: (merchantId: string) => void;
   approveCourier: (courierId: string) => void;
+  createServiceRequest: (payload: CreateServiceRequestInput) => ServiceRequest;
+  acceptServiceRequest: (requestId: string, providerId: string) => void;
+  rejectServiceRequest: (requestId: string) => void;
+  advanceServiceRequest: (requestId: string, status: ServiceRequestStatus) => void;
+  rateServiceRequest: (requestId: string, rating: number) => void;
   resetDemo: () => void;
 };
 
@@ -122,6 +127,32 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
       refresh();
     };
 
+    const createServiceRequest = (payload: CreateServiceRequestInput) => {
+      const request = localServicesService.createRequest(payload);
+      refresh();
+      return request;
+    };
+
+    const acceptServiceRequest = (requestId: string, providerId: string) => {
+      localServicesService.acceptRequest(requestId, providerId);
+      refresh();
+    };
+
+    const rejectServiceRequest = (requestId: string) => {
+      localServicesService.rejectRequest(requestId);
+      refresh();
+    };
+
+    const advanceServiceRequest = (requestId: string, status: ServiceRequestStatus) => {
+      localServicesService.updateStatus(requestId, status);
+      refresh();
+    };
+
+    const rateServiceRequest = (requestId: string, rating: number) => {
+      localServicesService.rateRequest(requestId, rating);
+      refresh();
+    };
+
     const resetDemo = () => {
       setState(resetDemoState());
     };
@@ -142,6 +173,11 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
       toggleProductAvailability,
       approveMerchant,
       approveCourier,
+      createServiceRequest,
+      acceptServiceRequest,
+      rejectServiceRequest,
+      advanceServiceRequest,
+      rateServiceRequest,
       resetDemo
     };
   }, [state]);
@@ -167,4 +203,10 @@ export function useCartDetails() {
   const subtotal = items.reduce((sum, item) => sum + item.product.price * item.quantity, 0);
   const deliveryFee = items.length ? 5000 : 0;
   return { merchant, items, subtotal, deliveryFee, total: subtotal + deliveryFee };
+}
+
+export function useActiveProvider() {
+  const store = useStore();
+  const providerId = store.role === "conductor" ? "sp5" : store.role === "motocarguero" || store.role === "proveedor" ? "sp1" : "sp1";
+  return store.providers.find((provider) => provider.id === providerId) ?? store.providers[0];
 }

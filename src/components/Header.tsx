@@ -6,8 +6,10 @@ import type { Role } from "@/types";
 
 const links: Array<{ role: Role; label: string; href: string }> = [
   { role: "cliente", label: "Cliente", href: "/restaurantes" },
+  { role: "cliente", label: "Servicios", href: "/servicios" },
   { role: "comercio", label: "Comercio", href: "/comercio/dashboard" },
   { role: "domiciliario", label: "Domiciliario", href: "/domiciliario/home" },
+  { role: "proveedor", label: "Proveedor", href: "/proveedor/home" },
   { role: "admin", label: "Admin", href: "/admin/dashboard" }
 ];
 
@@ -45,4 +47,3 @@ export function Header() {
     </header>
   );
 }
-

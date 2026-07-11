@@ -13,21 +13,21 @@ export default function LandingPage() {
           <div>
             <p className="text-sm font-black uppercase tracking-wide text-white/80">Villeta, Cundinamarca</p>
             <h1 className="mt-3 text-5xl font-black md:text-6xl">DomiVilleta</h1>
-            <p className="mt-4 text-2xl font-bold">Domicilios locales en Villeta</p>
+            <p className="mt-4 text-2xl font-bold">Domicilios, carga, mandados y transporte local</p>
             <p className="mt-4 max-w-2xl text-lg text-white/85">
-              Conectamos comercios, clientes y domiciliarios disponibles para reducir costos a los negocios y generar mas oportunidades para domiciliarios.
+              Conectamos clientes, comercios, domiciliarios, motocargueros y conductores disponibles para mover lo que Villeta necesita.
             </p>
             <div className="mt-7 flex flex-wrap gap-3">
-              <Link href="/demo" className="rounded bg-white px-5 py-3 font-black text-brand-600">Ver demo</Link>
-              <Link href="/restaurantes" onClick={() => store.setRole("cliente")} className="rounded border border-white/40 px-5 py-3 font-black">Entrar como cliente</Link>
-              <Link href="/comercio/dashboard" onClick={() => store.setRole("comercio")} className="rounded border border-white/40 px-5 py-3 font-black">Entrar como comercio</Link>
-              <Link href="/domiciliario/home" onClick={() => store.setRole("domiciliario")} className="rounded border border-white/40 px-5 py-3 font-black">Entrar como domiciliario</Link>
+              <Link href="/restaurantes" onClick={() => store.setRole("cliente")} className="rounded bg-white px-5 py-3 font-black text-brand-600">Pedir domicilio</Link>
+              <Link href="/servicios/motocarguero" onClick={() => store.setRole("cliente")} className="rounded border border-white/40 px-5 py-3 font-black">Solicitar motocarguero</Link>
+              <Link href="/servicios/paquetes" onClick={() => store.setRole("cliente")} className="rounded border border-white/40 px-5 py-3 font-black">Enviar paquete</Link>
+              <Link href="/servicios/transporte" onClick={() => store.setRole("cliente")} className="rounded border border-white/40 px-5 py-3 font-black">Solicitar transporte</Link>
             </div>
           </div>
           <div className="rounded border border-white/20 bg-white/10 p-5 backdrop-blur">
             <DemoNotice />
             <div className="mt-5 grid gap-3">
-              {["Cliente crea pedido", "Comercio acepta", "Domiciliario entrega", "Cliente califica"].map((item, index) => (
+              {["Elegir servicio", "Ver tarifa estimada", "Proveedor acepta", "Cliente ve tracking"].map((item, index) => (
                 <div key={item} className="rounded bg-white/15 p-4 font-black">{index + 1}. {item}</div>
               ))}
             </div>
@@ -43,11 +43,12 @@ export default function LandingPage() {
 
       <section className="bg-zinc-50 py-12">
         <div className="mx-auto max-w-7xl px-4">
-          <h2 className="text-3xl font-black">Beneficios</h2>
-          <div className="mt-5 grid gap-5 md:grid-cols-3">
-            <Info title="Comercios" text="Menos costo fijo, pedidos organizados y disponibilidad configurable." />
-            <Info title="Domiciliarios" text="Mas oportunidades, solicitudes claras y ganancias visibles." />
-            <Info title="Clientes" text="Compra facil, tracking del pedido y calificacion del servicio." />
+          <h2 className="text-3xl font-black">Servicios disponibles en Villeta</h2>
+          <div className="mt-5 grid gap-5 md:grid-cols-4">
+            <Info title="Domicilios" text="Comida, mercado, tiendas y droguerias." />
+            <Info title="Motocargueros" text="Objetos pequenos o medianos con moto, caja o parrilla." />
+            <Info title="Mandados" text="Compras, documentos, llaves y encargos simples." />
+            <Info title="Transporte local" text="Viajes demo dentro de Villeta y zonas cercanas." />
           </div>
         </div>
       </section>
@@ -56,9 +57,9 @@ export default function LandingPage() {
         <div className="rounded border border-zinc-200 bg-white p-6 shadow-soft md:flex md:items-center md:justify-between">
           <div>
             <h2 className="text-2xl font-black">Lista para compartir</h2>
-            <p className="mt-1 text-zinc-600">Demo estatica preparada para Render Static Site.</p>
+            <p className="mt-1 text-zinc-600">Demo estatica preparada para Render Static Site con mapa visual sin llaves privadas.</p>
           </div>
-          <Link href="/demo" className="mt-4 inline-flex rounded bg-brand-600 px-5 py-3 font-black text-white md:mt-0">Abrir selector demo</Link>
+          <Link href="/servicios" className="mt-4 inline-flex rounded bg-brand-600 px-5 py-3 font-black text-white md:mt-0">Ver servicios</Link>
         </div>
       </section>
     </div>
@@ -73,4 +74,3 @@ function Info({ title, text }: { title: string; text: string }) {
     </article>
   );
 }
-

@@ -1,6 +1,6 @@
 # DomiVilleta Real MVP
 
-Demo publica de una plataforma de domicilios para Villeta, Cundinamarca. Funciona con datos simulados y LocalStorage.
+Demo publica de una plataforma local de servicios para Villeta, Cundinamarca. Funciona con datos simulados, LocalStorage y export estatico para Render.
 
 ## Incluye
 
@@ -15,6 +15,11 @@ Demo publica de una plataforma de domicilios para Villeta, Cundinamarca. Funcion
 - Pedidos
 - Tracking
 - Paneles por rol
+- Motocargueros
+- Envio de paquetes
+- Mandados
+- Transporte local demo
+- Mapa visual simulado sin API keys
 
 ## Ejecutar localmente
 
@@ -54,6 +59,12 @@ El archivo `render.yaml` ya incluye la configuracion para Static Site.
 - `/demo`
 - `/restaurantes`
 - `/tiendas`
+- `/servicios`
+- `/servicios/motocarguero`
+- `/servicios/paquetes`
+- `/servicios/mandados`
+- `/servicios/transporte`
+- `/servicios/solicitud/demo-service`
 - `/carrito`
 - `/checkout`
 - `/pedidos`
@@ -61,7 +72,13 @@ El archivo `render.yaml` ya incluye la configuracion para Static Site.
 - `/comercio/pedidos`
 - `/domiciliario/home`
 - `/domiciliario/solicitudes`
+- `/proveedor/home`
+- `/proveedor/solicitudes`
+- `/proveedor/servicio-activo`
 - `/admin/dashboard`
+- `/admin/servicios-activos`
+- `/admin/proveedores`
+- `/admin/tarifas-servicios`
 
 ## Flujo principal
 
@@ -80,11 +97,45 @@ El archivo `render.yaml` ya incluye la configuracion para Static Site.
 13. Ver tracking como cliente.
 14. Calificar pedido.
 
+## Probar motocarguero
+
+1. Entrar a `/servicios/motocarguero`.
+2. Elegir punto de recogida y destino.
+3. Cambiar tamano, caja o cuidado especial para ver tarifa estimada.
+4. Crear solicitud.
+5. Entrar a `/demo` como `Motocarguero demo`.
+6. Abrir `/proveedor/solicitudes`.
+7. Aceptar la solicitud.
+8. Avanzar estados en `/proveedor/servicio-activo`.
+9. Ver tracking en `/servicios/solicitud/demo-service`.
+
+## Probar transporte
+
+1. Entrar a `/servicios/transporte`.
+2. Seleccionar origen, destino, pasajeros y vehiculo.
+3. Crear solicitud.
+4. Entrar a `/demo` como `Conductor demo`.
+5. Abrir `/proveedor/solicitudes`.
+6. Aceptar y avanzar estados hasta `COMPLETED`.
+
+Esta funcion es una simulacion. Para operar transporte real de personas se deben validar requisitos legales, permisos, seguros y normas aplicables.
+
+## Probar mapa
+
+El mapa se muestra en:
+
+- `/servicios/solicitud/demo-service`
+- `/proveedor/servicio-activo`
+
+Es un mapa visual simulado con origen, destino, proveedor, ruta, distancia y tiempo estimado. No usa Google Maps, Leaflet ni llaves privadas, por eso funciona en Render Static Site.
+
 ## Usuarios demo
 
 - Cliente: `Cliente Demo`
 - Comercio: `Empanadas Luna`
 - Domiciliario: `Carlos Ramirez`
+- Motocarguero: `Jhon Motocarga`
+- Conductor: `Luis Transporte Local`
 - Administrador: `Admin Demo`
 
 No hay autenticacion real en esta demo. El selector de `/demo` cambia el rol visible.
@@ -96,6 +147,18 @@ Esta demo usa datos simulados. No ingresar datos reales.
 ## Reiniciar demo
 
 Desde la app, entrar a `/demo` y usar `Reiniciar demo local`, o borrar LocalStorage desde el navegador.
+
+Tambien se puede reiniciar desde `/admin/dashboard`.
+
+## Limitaciones de la demo
+
+- No hay backend real.
+- No hay autenticacion real.
+- No hay ubicacion GPS real.
+- No hay pagos reales.
+- No hay asignacion automatica real.
+- Las tarifas, mapas y rutas son simuladas.
+- No se deben ingresar datos personales reales.
 
 ## Comandos para GitHub
 

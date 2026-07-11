@@ -1,4 +1,4 @@
-import type { Courier, Merchant, Order } from "@/types";
+import type { Courier, LocationPoint, Merchant, Order, Provider, ServiceRequest } from "@/types";
 
 function product(id: string, merchantId: string, name: string, description: string, category: string, price: number, available = true) {
   return { id, merchantId, name, description, category, price, available };
@@ -106,6 +106,117 @@ export const couriers: Courier[] = [
   { id: "c4", name: "Paola Garcia", vehicle: "Motocicleta", status: "pending", availability: "offline", rating: 4.6, location: "Zona rural cercana", earningsToday: 0 }
 ];
 
+export const villetaZones: LocationPoint[] = [
+  { label: "Centro de Villeta", addressText: "Zona centro demo, Villeta", lat: 5.0087, lng: -74.4721 },
+  { label: "Barrio San Cayetano", addressText: "Sector San Cayetano demo", lat: 5.0132, lng: -74.4704 },
+  { label: "Terminal de transporte", addressText: "Terminal demo de Villeta", lat: 5.0063, lng: -74.4682 },
+  { label: "Plaza de mercado", addressText: "Plaza de mercado demo", lat: 5.0101, lng: -74.4745 },
+  { label: "Alto de Pajas", addressText: "Ruta demo hacia Alto de Pajas", lat: 5.0304, lng: -74.4891 },
+  { label: "Bagazal", addressText: "Sector Bagazal demo", lat: 4.9979, lng: -74.4568 },
+  { label: "Vereda cercana", addressText: "Vereda cercana demo", lat: 5.0431, lng: -74.5012 },
+  { label: "Hospital", addressText: "Hospital demo de Villeta", lat: 5.0116, lng: -74.4667 },
+  { label: "Parque principal", addressText: "Parque principal demo", lat: 5.0094, lng: -74.4715 }
+];
+
+export const providers: Provider[] = [
+  {
+    id: "sp1",
+    name: "Jhon Motocarga",
+    role: "CARGO_PROVIDER",
+    vehicleType: "Motocicleta con parrilla",
+    capabilities: { canDeliverFood: false, canCarryPackages: true, canDoErrands: true, canTransportPassengers: false },
+    status: "available",
+    currentLocation: villetaZones[0],
+    rating: 4.9,
+    totalServices: 128,
+    todayEarningsCents: 4200000
+  },
+  {
+    id: "sp2",
+    name: "Carlos Express",
+    role: "CARGO_PROVIDER",
+    vehicleType: "Moto con caja",
+    capabilities: { canDeliverFood: true, canCarryPackages: true, canDoErrands: true, canTransportPassengers: false },
+    status: "available",
+    currentLocation: villetaZones[3],
+    rating: 4.8,
+    totalServices: 97,
+    todayEarningsCents: 3600000
+  },
+  {
+    id: "sp3",
+    name: "Andres Carga Rapida",
+    role: "CARGO_PROVIDER",
+    vehicleType: "Motocarro",
+    capabilities: { canDeliverFood: false, canCarryPackages: true, canDoErrands: false, canTransportPassengers: false },
+    status: "busy",
+    currentLocation: villetaZones[5],
+    rating: 4.7,
+    totalServices: 154,
+    todayEarningsCents: 5100000
+  },
+  {
+    id: "sp4",
+    name: "Paola Mandados",
+    role: "SERVICE_PROVIDER",
+    vehicleType: "Moto",
+    capabilities: { canDeliverFood: true, canCarryPackages: true, canDoErrands: true, canTransportPassengers: false },
+    status: "available",
+    currentLocation: villetaZones[1],
+    rating: 4.9,
+    totalServices: 82,
+    todayEarningsCents: 2800000
+  },
+  {
+    id: "sp5",
+    name: "Luis Transporte Local",
+    role: "DRIVER",
+    vehicleType: "Carro",
+    capabilities: { canDeliverFood: false, canCarryPackages: false, canDoErrands: false, canTransportPassengers: true },
+    status: "available",
+    currentLocation: villetaZones[2],
+    rating: 4.8,
+    totalServices: 211,
+    todayEarningsCents: 6800000
+  },
+  {
+    id: "sp6",
+    name: "Diana Rutas Villeta",
+    role: "DRIVER",
+    vehicleType: "Carro",
+    capabilities: { canDeliverFood: false, canCarryPackages: false, canDoErrands: false, canTransportPassengers: true },
+    status: "available",
+    currentLocation: villetaZones[7],
+    rating: 4.9,
+    totalServices: 176,
+    todayEarningsCents: 5900000
+  },
+  {
+    id: "sp7",
+    name: "Miguel Veredas",
+    role: "DRIVER",
+    vehicleType: "Camioneta",
+    capabilities: { canDeliverFood: false, canCarryPackages: true, canDoErrands: false, canTransportPassengers: true },
+    status: "available",
+    currentLocation: villetaZones[4],
+    rating: 4.7,
+    totalServices: 143,
+    todayEarningsCents: 7300000
+  },
+  {
+    id: "sp8",
+    name: "Sandra Movilidad",
+    role: "DRIVER",
+    vehicleType: "Moto",
+    capabilities: { canDeliverFood: true, canCarryPackages: false, canDoErrands: true, canTransportPassengers: true },
+    status: "offline",
+    currentLocation: villetaZones[8],
+    rating: 4.6,
+    totalServices: 69,
+    todayEarningsCents: 1900000
+  }
+];
+
 export const initialOrders: Order[] = [
   {
     id: "sample-order",
@@ -130,3 +241,37 @@ export const initialOrders: Order[] = [
   }
 ];
 
+export const initialServiceRequests: ServiceRequest[] = [
+  {
+    id: "sample-service",
+    publicCode: "SV-2001",
+    serviceType: "MOTO_CARGO",
+    customerId: "user-client-demo",
+    providerId: "sp2",
+    providerName: "Carlos Express",
+    status: "ON_THE_WAY_TO_DESTINATION",
+    origin: villetaZones[3],
+    destination: villetaZones[0],
+    distanceKm: 2.1,
+    estimatedMinutes: 14,
+    estimatedPriceCents: 815000,
+    paymentMethod: "Efectivo demo",
+    notes: "Servicio demo de carga liviana.",
+    cargoDetails: {
+      cargoType: "Compras",
+      description: "Bolsa de mercado demo",
+      size: "Mediano",
+      approximateWeight: "8 kg",
+      requiresBox: true,
+      fragile: false
+    },
+    statusEvents: [
+      { status: "CREATED", label: "Solicitud creada", at: new Date(Date.now() - 1000 * 60 * 35).toISOString() },
+      { status: "SEARCHING_PROVIDER", label: "Buscando proveedor disponible", at: new Date(Date.now() - 1000 * 60 * 34).toISOString() },
+      { status: "PROVIDER_ASSIGNED", label: "Proveedor asignado", at: new Date(Date.now() - 1000 * 60 * 30).toISOString() },
+      { status: "ON_THE_WAY_TO_DESTINATION", label: "En camino al destino", at: new Date(Date.now() - 1000 * 60 * 12).toISOString() }
+    ],
+    createdAt: new Date(Date.now() - 1000 * 60 * 35).toISOString(),
+    updatedAt: new Date(Date.now() - 1000 * 60 * 12).toISOString()
+  }
+];

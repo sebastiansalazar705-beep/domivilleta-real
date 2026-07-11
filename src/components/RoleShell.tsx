@@ -19,13 +19,23 @@ const nav = {
     ["/domiciliario/ganancias", "Ganancias"],
     ["/domiciliario/historial", "Historial"]
   ],
+  proveedor: [
+    ["/proveedor/home", "Inicio"],
+    ["/proveedor/solicitudes", "Solicitudes"],
+    ["/proveedor/servicio-activo", "Servicio activo"],
+    ["/proveedor/ganancias", "Ganancias"],
+    ["/proveedor/historial", "Historial"]
+  ],
   admin: [
     ["/admin/dashboard", "Dashboard"],
     ["/admin/aprobaciones/comercios", "Comercios"],
     ["/admin/aprobaciones/domiciliarios", "Domiciliarios"],
     ["/admin/pedidos-activos", "Pedidos activos"],
+    ["/admin/servicios-activos", "Servicios activos"],
+    ["/admin/proveedores", "Proveedores"],
     ["/admin/usuarios", "Usuarios"],
     ["/admin/tarifas", "Tarifas"],
+    ["/admin/tarifas-servicios", "Tarifas servicios"],
     ["/admin/reportes", "Reportes"]
   ]
 };
@@ -35,6 +45,7 @@ type Portal = keyof typeof nav;
 function portalFromPath(pathname: string): Portal | null {
   if (pathname.startsWith("/comercio")) return "comercio";
   if (pathname.startsWith("/domiciliario")) return "domiciliario";
+  if (pathname.startsWith("/proveedor")) return "proveedor";
   if (pathname.startsWith("/admin")) return "admin";
   return null;
 }

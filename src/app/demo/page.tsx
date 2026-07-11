@@ -6,9 +6,11 @@ import { useStore } from "@/store/demo-store";
 import type { Role } from "@/types";
 
 const roles: Array<{ role: Role; title: string; text: string; href: string; button: string }> = [
-  { role: "cliente", title: "Cliente demo", text: "Crea un pedido desde restaurantes o tiendas.", href: "/restaurantes", button: "Entrar como cliente" },
+  { role: "cliente", title: "Cliente demo", text: "Crea domicilios, paquetes, mandados o transporte.", href: "/servicios", button: "Entrar como cliente" },
   { role: "comercio", title: "Comercio demo", text: "Acepta pedidos y administra catalogo.", href: "/comercio/dashboard", button: "Entrar como comercio" },
   { role: "domiciliario", title: "Domiciliario demo", text: "Acepta solicitudes y entrega pedidos.", href: "/domiciliario/home", button: "Entrar como domiciliario" },
+  { role: "motocarguero", title: "Motocarguero demo", text: "Acepta carga, paquetes y mandados.", href: "/proveedor/home", button: "Entrar como motocarguero" },
+  { role: "conductor", title: "Conductor demo", text: "Acepta transporte local de personas.", href: "/proveedor/home", button: "Entrar como conductor" },
   { role: "admin", title: "Administrador demo", text: "Revisa operacion, aprobaciones y reportes.", href: "/admin/dashboard", button: "Entrar como administrador" }
 ];
 
@@ -22,7 +24,7 @@ export default function DemoPage() {
         <h1 className="mt-2 text-4xl font-black">Elige un rol para probar DomiVilleta</h1>
         <p className="mt-3 max-w-3xl text-zinc-600">No necesitas cuenta real. Cambia entre roles para recorrer el flujo completo.</p>
       </section>
-      <div className="mt-6 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+      <div className="mt-6 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
         {roles.map((item) => (
           <article key={item.role} className="rounded border border-zinc-200 bg-white p-5 shadow-soft">
             <h2 className="text-xl font-black">{item.title}</h2>
@@ -37,4 +39,3 @@ export default function DemoPage() {
     </div>
   );
 }
-

@@ -1,4 +1,4 @@
-import { couriers, initialOrders, merchants } from "@/data/mock-data";
+import { couriers, initialOrders, initialServiceRequests, merchants, providers } from "@/data/mock-data";
 import type { PersistedState } from "@/types";
 
 export const DEMO_STORAGE_KEY = "domivilleta-demo-public-v1";
@@ -7,9 +7,11 @@ export const defaultDemoState: PersistedState = {
   role: "cliente",
   merchants,
   couriers,
+  providers,
   cart: [],
   orders: initialOrders,
-  requests: []
+  requests: [],
+  serviceRequests: initialServiceRequests
 };
 
 function isBrowser() {
