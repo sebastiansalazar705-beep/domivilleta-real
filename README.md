@@ -1,4 +1,4 @@
-# DomiVilleta Real MVP
+# DomiVilleta v2 - Servicios Locales
 
 Demo publica de una plataforma local de servicios para Villeta, Cundinamarca. Funciona con datos simulados, LocalStorage y export estatico para Render.
 
