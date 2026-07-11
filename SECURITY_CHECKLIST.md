@@ -1,0 +1,23 @@
+# Checklist de seguridad para app real
+
+- [ ] Autenticacion real con sesiones seguras.
+- [ ] Roles y permisos por cliente, comercio, domiciliario y admin.
+- [ ] Hash robusto de contrasenas si se maneja auth propia.
+- [ ] Proteccion de rutas privadas en frontend y backend.
+- [ ] Validacion frontend y backend para todos los inputs.
+- [ ] Sanitizacion de datos visibles en UI.
+- [ ] Proteccion de datos personales.
+- [ ] Politicas de tratamiento de datos para Colombia.
+- [ ] Carga de documentos con storage privado y URLs firmadas.
+- [ ] Revision y auditoria de documentos.
+- [ ] Logs de auditoria para acciones admin, cambios de pedido y aprobaciones.
+- [ ] Backups automaticos de base de datos.
+- [ ] Manejo de errores sin exponer stack traces.
+- [ ] Rate limiting para login, pedidos y endpoints publicos.
+- [ ] Variables de entorno fuera del repositorio.
+- [ ] No exponer claves sensibles en frontend.
+- [ ] Separar claves publicas permitidas de secretos privados.
+- [ ] Monitoreo de errores y disponibilidad.
+- [ ] Politica de suspensiones y reputacion.
+- [ ] Pruebas de autorizacion por rol.
+- [ ] Reglas de Row Level Security si se usa Supabase.
