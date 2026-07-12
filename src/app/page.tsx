@@ -18,6 +18,7 @@ export default function LandingPage() {
               Conectamos clientes, comercios, domiciliarios, motocargueros y conductores disponibles para mover lo que Villeta necesita.
             </p>
             <div className="mt-7 flex flex-wrap gap-3">
+              <Link href="/acceder" className="rounded bg-white px-5 py-3 font-black text-brand-600">Iniciar sesion</Link>
               <Link href="/restaurantes" onClick={() => store.setRole("cliente")} className="rounded bg-white px-5 py-3 font-black text-brand-600">Pedir domicilio</Link>
               <Link href="/servicios/motocarguero" onClick={() => store.setRole("cliente")} className="rounded border border-white/40 px-5 py-3 font-black">Solicitar motocarguero</Link>
               <Link href="/servicios/paquetes" onClick={() => store.setRole("cliente")} className="rounded border border-white/40 px-5 py-3 font-black">Enviar paquete</Link>

@@ -20,11 +20,14 @@ type Store = PersistedState & {
   toggleProductAvailability: (productId: string) => void;
   approveMerchant: (merchantId: string) => void;
   approveCourier: (courierId: string) => void;
+  approveRegistration: (registrationId: string) => void;
+  rejectRegistration: (registrationId: string) => void;
   createServiceRequest: (payload: CreateServiceRequestInput) => ServiceRequest;
   acceptServiceRequest: (requestId: string, providerId: string) => void;
   rejectServiceRequest: (requestId: string) => void;
   advanceServiceRequest: (requestId: string, status: ServiceRequestStatus) => void;
   rateServiceRequest: (requestId: string, rating: number) => void;
+  logout: () => void;
   resetDemo: () => void;
 };
 
@@ -127,6 +130,24 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
       refresh();
     };
 
+    const approveRegistration = (registrationId: string) => {
+      const current = getDemoState();
+      saveDemoState({
+        ...current,
+        pendingRegistrations: current.pendingRegistrations.map((registration) => (registration.id === registrationId ? { ...registration, status: "approved" } : registration))
+      });
+      refresh();
+    };
+
+    const rejectRegistration = (registrationId: string) => {
+      const current = getDemoState();
+      saveDemoState({
+        ...current,
+        pendingRegistrations: current.pendingRegistrations.map((registration) => (registration.id === registrationId ? { ...registration, status: "rejected" } : registration))
+      });
+      refresh();
+    };
+
     const createServiceRequest = (payload: CreateServiceRequestInput) => {
       const request = localServicesService.createRequest(payload);
       refresh();
@@ -157,6 +178,11 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
       setState(resetDemoState());
     };
 
+    const logout = () => {
+      authService.logout();
+      refresh();
+    };
+
     return {
       ...state,
       setRole,
@@ -173,11 +199,14 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
       toggleProductAvailability,
       approveMerchant,
       approveCourier,
+      approveRegistration,
+      rejectRegistration,
       createServiceRequest,
       acceptServiceRequest,
       rejectServiceRequest,
       advanceServiceRequest,
       rateServiceRequest,
+      logout,
       resetDemo
     };
   }, [state]);

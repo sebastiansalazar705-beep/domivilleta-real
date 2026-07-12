@@ -5,6 +5,7 @@ export const DEMO_STORAGE_KEY = "domivilleta-demo-public-v1";
 
 export const defaultDemoState: PersistedState = {
   role: "cliente",
+  pendingRegistrations: [],
   merchants,
   couriers,
   providers,
