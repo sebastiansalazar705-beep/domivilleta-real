@@ -56,6 +56,18 @@ El archivo `render.yaml` ya incluye la configuracion para Static Site.
 ## Rutas de prueba
 
 - `/`
+- `/acceder`
+- `/login`
+- `/registro`
+- `/comercio/login`
+- `/comercio/registro`
+- `/domiciliario/login`
+- `/domiciliario/registro`
+- `/proveedor/login`
+- `/proveedor/registro`
+- `/conductor/login`
+- `/conductor/registro`
+- `/admin/login`
 - `/demo`
 - `/restaurantes`
 - `/tiendas`
@@ -79,6 +91,58 @@ El archivo `render.yaml` ya incluye la configuracion para Static Site.
 - `/admin/servicios-activos`
 - `/admin/proveedores`
 - `/admin/tarifas-servicios`
+
+## Rutas de acceso
+
+Cliente: `/login`
+
+Comercio: `/comercio/login`
+
+Domiciliario: `/domiciliario/login`
+
+Proveedor: `/proveedor/login`
+
+Conductor: `/conductor/login`
+
+Administrador: `/admin/login`
+
+Demo publica: `/demo`
+
+Selector de acceso: `/acceder`
+
+## Sesion demo
+
+Los accesos no usan backend real. Cada login crea una sesion simulada en LocalStorage con `demoSession`, incluyendo usuario, rol, capacidades y fecha de creacion.
+
+Roles demo:
+
+- `CUSTOMER`
+- `MERCHANT`
+- `COURIER`
+- `CARGO_PROVIDER`
+- `DRIVER`
+- `ADMIN`
+
+El boton `Cerrar sesion` limpia solo la sesion demo. No borra pedidos, carritos ni solicitudes. Para reiniciar todos los datos se usa `Reiniciar demo local` en `/demo` o `/admin/dashboard`.
+
+## Registros simulados
+
+Las rutas de registro muestran formularios visuales y validan campos requeridos. No guardan datos reales ni hacen peticiones a backend.
+
+Los registros de comercio, domiciliario y proveedor quedan como pendientes en LocalStorage y se pueden aprobar o rechazar desde:
+
+- `/admin/aprobaciones/comercios`
+- `/admin/aprobaciones/domiciliarios`
+- `/admin/proveedores`
+
+## Proteccion demo
+
+Los paneles de comercio, domiciliario, proveedor y admin tienen proteccion visual en cliente:
+
+- Sin sesion: redirige a `/acceder`.
+- Rol incorrecto: muestra `Acceso no permitido`.
+
+Esto no reemplaza autenticacion real de backend.
 
 ## Flujo principal
 
@@ -154,11 +218,13 @@ Tambien se puede reiniciar desde `/admin/dashboard`.
 
 - No hay backend real.
 - No hay autenticacion real.
+- No hay cookies seguras ni sesiones de servidor.
 - No hay ubicacion GPS real.
 - No hay pagos reales.
 - No hay asignacion automatica real.
 - Las tarifas, mapas y rutas son simuladas.
 - No se deben ingresar datos personales reales.
+- Para autenticacion real faltan backend, JWT/sesiones seguras, hash de contrasenas, recuperacion de cuenta, permisos por API y auditoria.
 
 ## Comandos para GitHub
 

@@ -1,5 +1,24 @@
 export type Role = "cliente" | "comercio" | "domiciliario" | "proveedor" | "motocarguero" | "conductor" | "admin";
 
+export type AuthRole = "CUSTOMER" | "MERCHANT" | "COURIER" | "SERVICE_PROVIDER" | "CARGO_PROVIDER" | "DRIVER" | "ADMIN";
+
+export type DemoSession = {
+  userId: string;
+  name: string;
+  role: AuthRole;
+  capabilities: ProviderCapabilities;
+  createdAt: string;
+};
+
+export type PendingRegistration = {
+  id: string;
+  type: "customer" | "merchant" | "courier" | "provider";
+  name: string;
+  detail: string;
+  status: "pending" | "approved" | "rejected";
+  createdAt: string;
+};
+
 export type ServiceType =
   | "FOOD_DELIVERY"
   | "STORE_DELIVERY"
@@ -193,6 +212,8 @@ export type DeliveryRequest = {
 
 export type PersistedState = {
   role: Role;
+  demoSession?: DemoSession;
+  pendingRegistrations: PendingRegistration[];
   merchants: Merchant[];
   couriers: Courier[];
   providers: Provider[];

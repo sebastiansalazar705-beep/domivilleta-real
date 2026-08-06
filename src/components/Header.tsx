@@ -1,6 +1,8 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { SessionBadge } from "@/components/auth/SessionBadge";
 import { useStore } from "@/store/demo-store";
 import type { Role } from "@/types";
 
@@ -15,6 +17,11 @@ const links: Array<{ role: Role; label: string; href: string }> = [
 
 export function Header() {
   const store = useStore();
+  const router = useRouter();
+  const logout = () => {
+    store.logout();
+    router.push("/");
+  };
   return (
     <header className="sticky top-0 z-40 border-b border-zinc-200 bg-white/95 backdrop-blur">
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3">
@@ -26,23 +33,31 @@ export function Header() {
           </span>
         </Link>
         <nav className="hidden items-center gap-2 lg:flex">
-          <Link href="/demo" className="rounded px-3 py-2 text-sm font-bold text-brand-600 hover:bg-brand-50">
-            Demo
-          </Link>
-          {links.map((item) => (
-            <Link
-              key={item.role}
-              href={item.href}
-              onClick={() => store.setRole(item.role)}
-              className={`rounded px-3 py-2 text-sm font-bold ${store.role === item.role ? "bg-zinc-900 text-white" : "text-zinc-600 hover:bg-zinc-100"}`}
-            >
-              {item.label}
-            </Link>
-          ))}
+          {!store.demoSession && (
+            <>
+              <Link href="/acceder" className="rounded px-3 py-2 text-sm font-bold text-zinc-700 hover:bg-zinc-100">Iniciar sesion</Link>
+              <Link href="/demo" className="rounded px-3 py-2 text-sm font-bold text-brand-600 hover:bg-brand-50">Ver demo</Link>
+            </>
+          )}
+          {store.demoSession &&
+            links.map((item) => (
+              <Link
+                key={`${item.role}-${item.href}`}
+                href={item.href}
+                className={`rounded px-3 py-2 text-sm font-bold ${store.role === item.role ? "bg-zinc-900 text-white" : "text-zinc-600 hover:bg-zinc-100"}`}
+              >
+                {item.label}
+              </Link>
+            ))}
         </nav>
-        <Link href="/carrito" className="rounded bg-brand-600 px-4 py-2 text-sm font-black text-white">
-          Carrito
-        </Link>
+        <div className="flex items-center gap-2">
+          <SessionBadge session={store.demoSession} />
+          {store.demoSession ? (
+            <button onClick={logout} className="rounded bg-zinc-900 px-3 py-2 text-sm font-black text-white">Cerrar sesion</button>
+          ) : (
+            <Link href="/acceder" className="rounded bg-brand-600 px-3 py-2 text-sm font-black text-white">Iniciar</Link>
+          )}
+        </div>
       </div>
     </header>
   );

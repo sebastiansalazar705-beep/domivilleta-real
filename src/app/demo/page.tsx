@@ -1,21 +1,29 @@
 "use client";
 
-import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { DemoNotice } from "@/components/DemoNotice";
+import { authService, getDefaultRouteByRole } from "@/services/auth-service";
 import { useStore } from "@/store/demo-store";
-import type { Role } from "@/types";
+import type { AuthRole, Role } from "@/types";
 
-const roles: Array<{ role: Role; title: string; text: string; href: string; button: string }> = [
-  { role: "cliente", title: "Cliente demo", text: "Crea domicilios, paquetes, mandados o transporte.", href: "/servicios", button: "Entrar como cliente" },
-  { role: "comercio", title: "Comercio demo", text: "Acepta pedidos y administra catalogo.", href: "/comercio/dashboard", button: "Entrar como comercio" },
-  { role: "domiciliario", title: "Domiciliario demo", text: "Acepta solicitudes y entrega pedidos.", href: "/domiciliario/home", button: "Entrar como domiciliario" },
-  { role: "motocarguero", title: "Motocarguero demo", text: "Acepta carga, paquetes y mandados.", href: "/proveedor/home", button: "Entrar como motocarguero" },
-  { role: "conductor", title: "Conductor demo", text: "Acepta transporte local de personas.", href: "/proveedor/home", button: "Entrar como conductor" },
-  { role: "admin", title: "Administrador demo", text: "Revisa operacion, aprobaciones y reportes.", href: "/admin/dashboard", button: "Entrar como administrador" }
+const roles: Array<{ role: Role; authRole: AuthRole; title: string; text: string; button: string }> = [
+  { role: "cliente", authRole: "CUSTOMER", title: "Cliente demo", text: "Crea domicilios, paquetes, mandados o transporte.", button: "Entrar como cliente" },
+  { role: "comercio", authRole: "MERCHANT", title: "Comercio demo", text: "Acepta pedidos y administra catalogo.", button: "Entrar como comercio" },
+  { role: "domiciliario", authRole: "COURIER", title: "Domiciliario demo", text: "Acepta solicitudes y entrega pedidos.", button: "Entrar como domiciliario" },
+  { role: "motocarguero", authRole: "CARGO_PROVIDER", title: "Motocarguero demo", text: "Acepta carga, paquetes y mandados.", button: "Entrar como motocarguero" },
+  { role: "conductor", authRole: "DRIVER", title: "Conductor demo", text: "Acepta transporte local de personas.", button: "Entrar como conductor" },
+  { role: "admin", authRole: "ADMIN", title: "Administrador demo", text: "Revisa operacion, aprobaciones y reportes.", button: "Entrar como administrador" }
 ];
 
 export default function DemoPage() {
   const store = useStore();
+  const router = useRouter();
+  const enterDemo = (role: Role, authRole: AuthRole) => {
+    authService.loginByAuthRole(authRole);
+    store.setRole(role);
+    router.push(getDefaultRouteByRole(authRole));
+  };
+
   return (
     <div className="mx-auto max-w-7xl px-4 py-8">
       <DemoNotice />
@@ -29,9 +37,9 @@ export default function DemoPage() {
           <article key={item.role} className="rounded border border-zinc-200 bg-white p-5 shadow-soft">
             <h2 className="text-xl font-black">{item.title}</h2>
             <p className="mt-2 min-h-16 text-sm text-zinc-600">{item.text}</p>
-            <Link href={item.href} onClick={() => store.setRole(item.role)} className="mt-4 block rounded bg-brand-600 px-4 py-3 text-center font-black text-white">
+            <button onClick={() => enterDemo(item.role, item.authRole)} className="mt-4 block w-full rounded bg-brand-600 px-4 py-3 text-center font-black text-white">
               {item.button}
-            </Link>
+            </button>
           </article>
         ))}
       </div>
